@@ -1,12 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import css from "./Header.module.css";
 import Link from "next/link";
 import AuthNavigation from "@/components/AuthNavigation/AuthNavigation";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 701px)");
+    const handleChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setIsOpen(false);
+    };
+
+    mq.addEventListener("change", handleChange);
+    return () => mq.removeEventListener("change", handleChange);
+  }, []);
 
   return (
     <header className={css.header}>
@@ -16,7 +34,7 @@ const Header = () => {
 
       <button
         type="button"
-        className={css.burger}
+        className={`${css.burger} ${isOpen ? css.burgerOpen : ""}`}
         aria-label="Toggle menu"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((prev) => !prev)}

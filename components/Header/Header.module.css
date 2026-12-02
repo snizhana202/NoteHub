@@ -38,6 +38,8 @@
 
 .burger {
   display: none;
+  flex-direction: column;
+  gap: 5px;
   padding: 0.25rem;
   background: none;
   border: none;
@@ -48,8 +50,22 @@
   display: block;
   width: 24px;
   height: 2px;
-  margin: 5px 0;
   background-color: #fdf6ec;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.burgerOpen span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burgerOpen span:nth-child(2) {
+  opacity: 0;
+}
+
+.burgerOpen span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 @media (max-width: 700px) {
@@ -59,19 +75,22 @@
   }
 
   .burger {
-    display: block;
+    display: flex;
+    position: relative;
+    z-index: 11;
   }
 
   .nav {
     display: none;
-    position: absolute;
-    top: 100%;
+    position: fixed;
+    top: 0;
     left: 0;
-    right: 0;
+    width: 100%;
+    height: 100dvh;
     z-index: 10;
-    padding: 1rem;
+    padding: 5rem 1.5rem 1.5rem;
     background-color: #4a2c2a;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    overflow-y: auto;
   }
 
   .navOpen {
@@ -80,7 +99,19 @@
 
   .navigation {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .navigation li a {
+    font-size: 1.5rem;
+  }
+
+  .navigation li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.125rem;
   }
 }
